@@ -12,6 +12,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities
 
+## [2.2.0] - 2026.12.07
+
+### Added
+
+- Added optional `$partitioned` parameter to `set`, `forget` and `forgetAll` 
+  for partitioned (CHIPS) cookies (requires PHP 8.5+).
+- Added optional `$path`, `$domain`, `$secure`, `$http_only` and `$same_site` parameters to `forgetAll`.
+- Added `SAME_SITE_LAX`, `SAME_SITE_STRICT` and `SAME_SITE_NONE` constants.
+- Added PHPUnit tests, PHPStan and a GitHub Actions workflow.
+- Tested up to PHP v8.5.
+
+### Changed
+
+- `forget` now returns `bool` instead of `void`.
+- `set` returns `false` instead of emitting a warning when headers have already been sent.
+- SameSite values are case-insensitive and normalized.
+
+### Fixed
+
+- Fixed `set` with the default `$minutes = 0` expiring the cookie immediately instead of at the end of the session.
+- Fixed `forgetAll` using cookie values instead of names, and throwing an exception for array cookies.
+- Fixed `has` returning `false` for cookies with a value of `"0"` or an empty string.
+- Fixed `set` with negative `$minutes` leaving the value in `$_COOKIE`.
+
+### Security
+
+- `set` returns `false` instead of sending cookies which browsers reject: 
+  invalid SameSite values, `SameSite=None` without `Secure`, and `__Secure-`/`__Host-` prefixed cookies 
+  that don't meet the prefix requirements.
+- Deleted cookies now expire at the Unix epoch, which doesn't depend on the server clock.
+
 ## [2.1.0] - 2026.01.08
 
 ### Added

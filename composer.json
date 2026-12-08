@@ -2,7 +2,7 @@
   "name": "bayfrontmedia/php-cookies",
   "description": "Helper class to easily work with cookies.",
   "homepage": "https://github.com/bayfrontmedia/php-cookies",
-  "license" : "MIT",
+  "license": "MIT",
   "type": "library",
   "keywords": [
     "php",
@@ -30,5 +30,18 @@
     "psr-4": {
       "Bayfront\\Cookies\\": "src/"
     }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Bayfront\\Cookies\\Tests\\": "tests/"
+    }
+  },
+  "require-dev": {
+    "phpstan/phpstan": "^2.0",
+    "phpunit/phpunit": "^9.6"
+  },
+  "scripts": {
+    "analyse": "phpstan analyse",
+    "test": "phpunit"
   }
 }
